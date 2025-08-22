@@ -8,9 +8,9 @@ use Illuminate\Http\Request;
 class ContactAdminController extends Controller
 {
     public function index()
-{
-    return view('admin.contact-admin', [
-        'title' => 'Contact Management'
-    ]);
-}
+    {
+        return view('admin.contact-admin', [
+            'title' => 'Contact Management'
+        ]);
+    }
 }

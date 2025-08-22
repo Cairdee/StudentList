@@ -56,17 +56,17 @@
                     <ul id="dropdown-pages"
                         class="py-2 space-y-2 {{ request()->is('studentsadmin') || request()->is('gradesadmin') || request()->is('departmentsadmin') ? 'block' : 'hidden' }}">
                         <li>
-                            <a href="/student-admin"
+                            <a href="/admin/students"
                                 class="flex items-center p-2 pl-11 w-full text-base font-medium text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700
                                 {{ request()->is('studentsadmin') ? 'active' : '' }}">Students</a>
                         </li>
                         <li>
-                            <a href="/grade-admin"
+                            <a href="/admin/grades"
                                 class="flex items-center p-2 pl-11 w-full text-base font-medium text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700
                                 {{ request()->is('gradesadmin') ? 'active' : '' }}">Grade</a>
                         </li>
                         <li>
-                            <a href="/department-admin"
+                            <a href="/admin/departments"
                                 class="flex items-center p-2 pl-11 w-full text-base font-medium text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700
                                 {{ request()->is('departmentsadmin') ? 'active' : '' }}">Department</a>
                         </li>
