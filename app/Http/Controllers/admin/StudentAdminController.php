@@ -11,31 +11,32 @@ use App\Models\Department;
 class StudentAdminController extends Controller
 {
     public function index(Request $request)
-{
-    $query = $request->input('search');
-    $students = Student::with('grade.department')
-        ->when($query, function ($queryBuilder) use ($query) {
-            return $queryBuilder->where('name', 'LIKE', "%{$query}%")
-                                 ->orWhereHas('grade', function($q) use ($query) {
-                                     $q->where('name', 'LIKE', "%{$query}%");
-                                 })
-                                 ->orWhere('address', 'LIKE', "%{$query}%");
-        })
-        ->paginate(50);
+    {
+        $query = $request->input('search');
+        $students = Student::with('grade.department')
+            ->when($query, function ($queryBuilder) use ($query) {
+                return $queryBuilder->where('name', 'LIKE', "%{$query}%")
+                                     ->orWhereHas('grade', function($q) use ($query) {
+                                         $q->where('name', 'LIKE', "%{$query}%");
+                                     })
+                                     ->orWhere('address', 'LIKE', "%{$query}%");
+            })
+            ->paginate(50);
 
-    $title = 'Student Management'; // Definisikan title
-    return view('admin.students-admin', compact('students', 'title')); // Kirim data ke view
-}
-public function create()
-{
-    $grades = Grade::all(); // Ambil semua data grade
-    $departments = Department::all(); // Ambil semua data department
-    return view('create-students', [
-        'title' => 'Add Student',
-        'grades' => $grades,
-        'departments' => $departments
-    ]);
-}
+        return view('admin.students-admin', [
+            'title' => 'Student Management',
+            'students' => $students
+        ]);
+    }
+
+    public function create()
+    {
+        return view('create-students', [
+            'title' => 'Add Student',
+            'grades' => Grade::all(),
+            'departments' => Department::all()
+        ]);
+    }
 
     public function store(Request $request)
     {
@@ -48,22 +49,19 @@ public function create()
         ]);
 
         Student::create($request->all());
-        return redirect('admin/students')->with('success', 'Student added successfully');
+
+        return redirect()->route('admin.students-admin.index')->with('success', 'Student added successfully');
     }
 
     public function edit($id)
-{
-    $student = Student::findOrFail($id);
-    $grades = Grade::all(); // Ambil semua data grade
-    $departments = Department::all(); // Ambil semua data department
-
-    return view('editstudents', [
-        'title' => 'Edit Student',
-        'student' => $student,
-        'grades' => $grades,
-        'departments' => $departments
-    ]);
-}
+    {
+        return view('editstudents', [ // 🔹 Perbaikan nama view di sini
+            'title' => 'Edit Student',
+            'students' => Student::findOrFail($id),
+            'grades' => Grade::all(),
+            'departments' => Department::all()
+        ]);
+    }
 
     public function update(Request $request, $id)
     {
@@ -75,16 +73,20 @@ public function create()
             'address' => 'required'
         ]);
 
-        $student = Student::findOrFail($id);
-        $student->update($request->all());
+        $students = Student::findOrFail($id);
+        $students->update($request->all());
 
-        return redirect('admin/students')->with('success', 'Student updated successfully');
+        return redirect()->route('admin.students-admin.index')->with('success', 'Student updated successfully');
     }
 
     public function destroy($id)
     {
-        $student = Student::findOrFail($id);
-        $student->delete();
-        return redirect('admin/students')->with('success', 'Student deleted successfully');
+        Student::findOrFail($id)->delete();
+        return redirect()->route('admin.students-admin.index')->with('success', 'Student deleted successfully');
+    }
+
+    public function getDepartmentsByGrade($gradeId)
+    {
+        return response()->json(Department::where('grade_id', $gradeId)->get());
     }
 }

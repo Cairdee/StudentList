@@ -10,10 +10,10 @@ class Department extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
+   protected $fillable = [
         'name',
         'desc',
-        'grade_id' // Pastikan ini ada jika Anda ingin mengaitkan department dengan grade
+        'grade_id'  // Tambahkan grade_id ke fillable
     ];
 
     public function students(): HasMany
@@ -23,6 +23,6 @@ class Department extends Model
 
     public function grade()
     {
-        return $this->belongsTo(Grade::class);
+        return $this->belongsTo(Grade::class, 'grade_id');
     }
 }

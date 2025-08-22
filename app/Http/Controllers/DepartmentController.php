@@ -22,4 +22,15 @@ class DepartmentController extends Controller
             'departments' => Department::with('students')->get()
         ]);
     }
+
+    public function create()
+    {
+        return view('departments.create')->with('title', 'Create Department');
+    }
+
+    public function edit($id)
+    {
+        $department = Department::findOrFail($id);
+        return view('departments.edit', compact('department'))->with('title', 'Edit Department');
+    }
 }
